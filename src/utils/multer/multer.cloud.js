@@ -1,20 +1,9 @@
+import { fileupload } from "./multer.local.js";
 
-
-import multer from "multer";
-import { nanoid } from "nanoid";
-import fs from "fs";
-
-export function fileuploadcloud(){
- 
-  if (!fs.existsSync("uploads")) {
-    fs.mkdirSync("uploads");
-  }
-
-  const storage = multer.diskStorage({
-    
-  });// temp storage
-
-  
-  
-  return multer({ storage,});
+// Kept so existing routes keep working: uploads are staged on local disk and
+// src/utils/storage sends them to Cloudinary only when it is configured.
+export function fileuploadcloud(options) {
+  return fileupload(options);
 }
+
+export default fileuploadcloud;

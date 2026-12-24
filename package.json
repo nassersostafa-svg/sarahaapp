@@ -1,18 +1,25 @@
 {
-  "name": "ass-9",
+  "name": "saraha-app",
   "version": "1.0.0",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "start:dev": "node --env-file=config/local.env --watch src/index.js"
+    "start": "node src/index.js",
+    "start:dev": "node --watch src/index.js",
+    "seed": "node scripts/seed.js"
   },
-  "keywords": [],
+  "keywords": [
+    "express",
+    "mongodb",
+    "anonymous-messaging"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Anonymous messaging API: share a profile link and read what people send you, without learning who sent it.",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.7.0",
+    "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "express-rate-limit": "^8.0.1",
@@ -27,7 +34,7 @@
     "nodemailer": "^7.0.5"
   },
   "devDependencies": {
-    "dotenv-cli": "^10.0.0",
+    "mongodb-memory-server": "^10.2.0",
     "nodemon": "^3.1.10"
   }
 }

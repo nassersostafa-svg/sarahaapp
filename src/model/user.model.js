@@ -53,30 +53,41 @@ const schema = new Schema({
         enum: ["local", "google"],
         default: "local"
     },
-   
+    profile: {
+        secure_url: String,
+        public_id: String,
+        storage: String
+    },
+    credentialsUpdateAt: {
+        type: Date,
+        default: Date.now,
+    },
+    deletedAt: {
+        type: Date,
 
-    profile:{
-        secure_url:String,  
-        public_id:String,
-    },  
-    credentialsUpdateAt:{
-        type:Date,
-        default:Date.now(),
     },
-    deletedAt:{
-        type:Date,
-  
-    },
-   
+
 }, {
     timestamps: true,
     toObject: { virtuals: true },
-    toJSON: { virtuals: true }
+    toJSON: {
+        virtuals: true,
+        transform: (doc, ret) => {
+            // Never let a password hash or a pending OTP leave the API.
+            delete ret.password;
+            delete ret.otp;
+            delete ret.otpExpiry;
+            delete ret.credentialsUpdateAt;
+            delete ret.deletedAt;
+            delete ret.__v;
+            return ret;
+        },
+    }
 });
-schema.virtual("messages",{
-    ref:"Message",
-    localField:"_id",
-    foreignField:"receiver"
+schema.virtual("messages", {
+    ref: "Message",
+    localField: "_id",
+    foreignField: "receiver"
 })
 
 schema.virtual("fullName").get(function () {
@@ -89,8 +100,11 @@ schema.virtual("fullName").set(function (value) {
 });
 
 schema.virtual("age").get(function () {
+    if (!this.dob) return undefined;
     return new Date().getFullYear() - this.dob.getFullYear();
 });
+
+schema.index({ email: 1 }, { unique: true, sparse: true });
 
 const User = model("User", schema);
 export default User;

@@ -1,19 +1,12 @@
 import jwt from "jsonwebtoken";
+import config from "../../config/index.js";
 
+export const generateToken = (payload) =>
+  jwt.sign(payload, config.jwtSecret, { expiresIn: config.accessTokenTtl });
 
-export const generateToken = (payload) => {
- 
-  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1d" });
-};
+export const generateRefreshToken = (payload) =>
+  jwt.sign(payload, config.jwtRefreshSecret, { expiresIn: config.refreshTokenTtl });
 
-export const generateRefreshToken = (payload) => {
- 
-  return jwt.sign(payload, process.env.JWT_REFRESH_SECRET, { expiresIn: "7d" });
-};
+export const verifyRefreshToken = (token) => jwt.verify(token, config.jwtRefreshSecret);
 
-export const verifyRefreshToken = (token) => {
-  return jwt.verify(token, process.env.JWT_REFRESH_SECRET); 
-} 
-export const verifyAccessToken = (token) => {
-  return jwt.verify(token, process.env.JWT_SECRET);
-} 
+export const verifyAccessToken = (token) => jwt.verify(token, config.jwtSecret);
